@@ -1,0 +1,22 @@
+{
+  "name": "Garcia IA",
+  "short_name": "Garcia IA",
+  "description": "Assistente inteligente Garcia IA para PC e celular",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#212121",
+  "theme_color": "#212121",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon/icon-512.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

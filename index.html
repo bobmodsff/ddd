@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#212121" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="Converse com a Garcia IA por texto, imagem e voz." />
+  <title>Garcia IA</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="./icon/icon-512.png" />
+  <link rel="apple-touch-icon" href="./icon/icon-512.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header>
+    <div class="brand">
+      <div class="avatar-header">
+        <img src="./icon/icon-512.png" alt="" onerror="this.style.display='none'" />
+        <span class="avatar-fallback">G</span>
+      </div>
+      <div class="brand-info">
+        <h1>GARCIA IA</h1>
+        <span class="status"><span class="dot"></span> CHAT <span class="status-divider">•</span> GEMINI</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn-icon" id="btnLimpar" type="button" title="Limpar conversa">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z"/>
+        </svg>
+        <span>Limpar</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="chat" aria-live="polite">
+    <section class="welcome-card" id="welcomeCard">
+      <div class="welcome-badge">ASSISTENTE INTELIGENTE</div>
+      <h2>Bem-vindo à <span>Garcia IA</span></h2>
+      <p>Converse sobre código, ideias, estudos ou tecnologia. Envie uma foto, fale com a assistente ou escreva sua mensagem.</p>
+      <div class="quick-prompts">
+        <button class="chip" type="button" data-prompt="Quem é você e o que você consegue fazer?">Quem é você?</button>
+        <button class="chip" type="button" data-prompt="Me ajude a criar uma ideia de projeto web moderno">Ideia de projeto</button>
+        <button class="chip" type="button" data-prompt="Explique como funciona uma API de forma simples">Como funciona uma API?</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="composer">
+      <div class="composer-tools" aria-label="Opções de conversa">
+        <button class="tool-button" id="btnPersistencia" type="button" aria-pressed="false" title="Ativar ou desativar histórico salvo">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M5 4h12l3 3v13H4V4h1zm2 0v5h10V4M7 20v-7h10v7"/>
+          </svg>
+          <span id="labelPersistencia">Histórico: off</span>
+        </button>
+        <button class="tool-button" id="btnMicrofone" type="button" title="Transcrever fala para o campo" aria-label="Falar para transcrever">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-4 0h8"/>
+          </svg>
+          <span>Microfone</span>
+        </button>
+        <button class="tool-button" id="btnAoVivo" type="button" aria-pressed="false" title="Iniciar conversa contínua por voz">
+          <span class="live-indicator" aria-hidden="true"></span>
+          <span id="labelAoVivo">Ao Vivo</span>
+        </button>
+        <button class="tool-button" id="btnVoz" type="button" aria-pressed="false" title="Ligar ou desligar a leitura das respostas">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5zm4 4a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/>
+          </svg>
+          <span id="labelVoz">Voz IA: off</span>
+        </button>
+        <button class="tool-button stop-button" id="btnPararVoz" type="button" title="Parar a fala imediatamente">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <rect x="6" y="6" width="12" height="12" rx="2"/>
+          </svg>
+          <span>Parar voz</span>
+        </button>
+      </div>
+
+      <div class="voice-status" id="voiceStatus" role="status" aria-live="polite">Pronto para conversar</div>
+
+      <div class="image-preview" id="imagePreview" hidden>
+        <img id="imagePreviewImg" alt="Pré-visualização da foto anexada" />
+        <span>Foto pronta para enviar</span>
+        <button id="btnRemoverFoto" type="button" title="Remover foto" aria-label="Remover foto">×</button>
+      </div>
+
+      <div class="input-wrapper">
+        <div class="input-attachments">
+          <button class="attach-button" id="btnGaleria" type="button" title="Escolher foto da galeria" aria-label="Escolher foto da galeria">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>
+            </svg>
+          </button>
+          <button class="attach-button camera-button" id="btnCamera" type="button" title="Tirar uma foto" aria-label="Tirar uma foto">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M14 4h-4L8 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-4l-2-3z"/><circle cx="12" cy="13" r="3.5"/>
+            </svg>
+          </button>
+        </div>
+        <textarea id="prompt" rows="1" placeholder="Envie uma mensagem para a Garcia IA..." aria-label="Mensagem"></textarea>
+        <button id="btnEnviar" type="button" title="Enviar mensagem" aria-label="Enviar mensagem">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+      <input id="inputGaleria" class="visually-hidden" type="file" accept="image/*" aria-hidden="true" tabindex="-1" />
+      <input id="inputCamera" class="visually-hidden" type="file" accept="image/*" capture="environment" aria-hidden="true" tabindex="-1" />
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
